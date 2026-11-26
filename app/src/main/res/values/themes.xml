@@ -1,0 +1,14 @@
+<resources>
+    <style name="Theme.StreamBox" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/vermelho</item>
+        <item name="colorOnPrimary">@color/branco</item>
+        <item name="android:windowBackground">@color/fundo</item>
+        <item name="android:statusBarColor">@color/vermelho_escuro</item>
+        <item name="android:navigationBarColor">@color/cinza_escuro</item>
+    </style>
+
+    <style name="TextoMenu">
+        <item name="android:textColor">@color/cinza</item>
+        <item name="android:textSize">11sp</item>
+    </style>
+</resources>

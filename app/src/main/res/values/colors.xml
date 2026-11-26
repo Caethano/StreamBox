@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="vermelho">#E50914</color>
+    <color name="vermelho_escuro">#B20710</color>
+    <color name="fundo">#141414</color>
+    <color name="cinza_escuro">#222222</color>
+    <color name="cinza">#8C8C8C</color>
+    <color name="branco">#FFFFFF</color>
+    <color name="launcher_bg">#E50914</color>
+</resources>

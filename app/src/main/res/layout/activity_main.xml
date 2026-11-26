@@ -1,0 +1,334 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Tela principal do StreamBox.
+    Interface inspirada em apps de streaming (como a versão antiga do app da Netflix,
+    usado como exemplo no material da disciplina), montada com:
+    ConstraintLayout + MaterialToolbar + TextView + ImageView + Guideline + SeekBar.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fundo"
+    tools:context=".MainActivity">
+
+    <!-- Guidelines verticais: margens laterais de 16dp e o centro da tela -->
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guiaEsquerda"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_begin="16dp" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guiaDireita"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_end="16dp" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guiaCentro"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.5" />
+
+    <!-- Guideline horizontal: separa a barra de navegação inferior -->
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guiaRodape"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_end="64dp" />
+
+    <!-- Barra vermelha no topo -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="0dp"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/vermelho"
+        app:title="@string/titulo_toolbar"
+        app:titleTextColor="@color/branco"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Botões superiores (imageViews sobre a toolbar) -->
+    <ImageView
+        android:id="@+id/imgBuscar"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:padding="8dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/desc_buscar"
+        android:src="@drawable/ic_search"
+        app:tint="@color/branco"
+        app:layout_constraintTop_toTopOf="@id/toolbar"
+        app:layout_constraintBottom_toBottomOf="@id/toolbar"
+        app:layout_constraintEnd_toEndOf="@id/guiaDireita" />
+
+    <ImageView
+        android:id="@+id/imgCast"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginEnd="8dp"
+        android:padding="8dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/desc_cast"
+        android:src="@drawable/ic_cast"
+        app:tint="@color/branco"
+        app:layout_constraintTop_toTopOf="@id/toolbar"
+        app:layout_constraintBottom_toBottomOf="@id/toolbar"
+        app:layout_constraintEnd_toStartOf="@id/imgBuscar" />
+
+    <!-- Textos abaixo da barra do topo -->
+    <TextView
+        android:id="@+id/txtSecao"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:text="@string/secao"
+        android:textColor="@color/cinza"
+        android:textSize="14sp"
+        android:textAllCaps="true"
+        android:letterSpacing="0.08"
+        app:layout_constraintTop_toBottomOf="@id/toolbar"
+        app:layout_constraintStart_toStartOf="@id/guiaEsquerda"
+        app:layout_constraintEnd_toEndOf="@id/guiaDireita" />
+
+    <TextView
+        android:id="@+id/txtTitulo"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="@string/titulo_serie"
+        android:textColor="@color/branco"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toBottomOf="@id/txtSecao"
+        app:layout_constraintStart_toStartOf="@id/guiaEsquerda"
+        app:layout_constraintEnd_toEndOf="@id/guiaDireita" />
+
+    <TextView
+        android:id="@+id/txtEpisodio"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:text="@string/episodio"
+        android:textColor="@color/branco"
+        android:textSize="15sp"
+        app:layout_constraintTop_toBottomOf="@id/txtTitulo"
+        app:layout_constraintStart_toStartOf="@id/guiaEsquerda"
+        app:layout_constraintEnd_toEndOf="@id/guiaDireita" />
+
+    <!-- Imagem central -->
+    <ImageView
+        android:id="@+id/imgPoster"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="16dp"
+        android:adjustViewBounds="true"
+        android:contentDescription="@string/desc_poster"
+        android:scaleType="centerCrop"
+        android:src="@drawable/poster_episodio"
+        app:layout_constraintDimensionRatio="16:9"
+        app:layout_constraintTop_toBottomOf="@id/txtEpisodio"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Barra de progresso abaixo da imagem -->
+    <SeekBar
+        android:id="@+id/seekProgresso"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:max="2700"
+        android:progress="0"
+        android:progressTint="@color/vermelho"
+        android:thumbTint="@color/vermelho"
+        android:progressBackgroundTint="@color/cinza"
+        app:layout_constraintTop_toBottomOf="@id/imgPoster"
+        app:layout_constraintStart_toStartOf="@id/guiaEsquerda"
+        app:layout_constraintEnd_toEndOf="@id/guiaDireita" />
+
+    <TextView
+        android:id="@+id/txtTempoAtual"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/tempo_inicial"
+        android:textColor="@color/cinza"
+        android:textSize="12sp"
+        app:layout_constraintTop_toBottomOf="@id/seekProgresso"
+        app:layout_constraintStart_toStartOf="@id/guiaEsquerda" />
+
+    <TextView
+        android:id="@+id/txtTempoTotal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/tempo_total"
+        android:textColor="@color/cinza"
+        android:textSize="12sp"
+        app:layout_constraintTop_toBottomOf="@id/seekProgresso"
+        app:layout_constraintEnd_toEndOf="@id/guiaDireita" />
+
+    <!-- Controles de reprodução, alinhados pela guideline central -->
+    <ImageView
+        android:id="@+id/imgPlay"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:layout_marginTop="16dp"
+        android:padding="14dp"
+        android:background="@drawable/fundo_botao_play"
+        android:contentDescription="@string/desc_play"
+        android:src="@drawable/ic_play"
+        app:tint="@color/branco"
+        app:layout_constraintTop_toBottomOf="@id/txtTempoAtual"
+        app:layout_constraintStart_toStartOf="@id/guiaCentro"
+        app:layout_constraintEnd_toEndOf="@id/guiaCentro" />
+
+    <ImageView
+        android:id="@+id/imgVoltar10"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginEnd="32dp"
+        android:padding="8dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/desc_voltar"
+        android:src="@drawable/ic_replay10"
+        app:tint="@color/branco"
+        app:layout_constraintTop_toTopOf="@id/imgPlay"
+        app:layout_constraintBottom_toBottomOf="@id/imgPlay"
+        app:layout_constraintEnd_toStartOf="@id/imgPlay" />
+
+    <ImageView
+        android:id="@+id/imgAvancar10"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="32dp"
+        android:padding="8dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/desc_avancar"
+        android:src="@drawable/ic_forward10"
+        app:tint="@color/branco"
+        app:layout_constraintTop_toTopOf="@id/imgPlay"
+        app:layout_constraintBottom_toBottomOf="@id/imgPlay"
+        app:layout_constraintStart_toEndOf="@id/imgPlay" />
+
+    <TextView
+        android:id="@+id/txtSinopse"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="8dp"
+        android:text="@string/sinopse"
+        android:textColor="@color/branco"
+        android:textSize="14sp"
+        android:lineSpacingExtra="2dp"
+        android:ellipsize="end"
+        app:layout_constraintTop_toBottomOf="@id/imgPlay"
+        app:layout_constraintBottom_toTopOf="@id/guiaRodape"
+        app:layout_constraintStart_toStartOf="@id/guiaEsquerda"
+        app:layout_constraintEnd_toEndOf="@id/guiaDireita" />
+
+    <!-- Barra de navegação inferior -->
+    <View
+        android:id="@+id/fundoRodape"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@color/cinza_escuro"
+        app:layout_constraintTop_toTopOf="@id/guiaRodape"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <ImageView
+        android:id="@+id/imgInicio"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:layout_marginTop="8dp"
+        android:contentDescription="@string/inicio"
+        android:src="@drawable/ic_home"
+        app:tint="@color/branco"
+        app:layout_constraintTop_toTopOf="@id/guiaRodape"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/imgMenuBuscar"
+        app:layout_constraintHorizontal_chainStyle="spread" />
+
+    <ImageView
+        android:id="@+id/imgMenuBuscar"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:contentDescription="@string/buscar"
+        android:src="@drawable/ic_search"
+        app:tint="@color/cinza"
+        app:layout_constraintTop_toTopOf="@id/imgInicio"
+        app:layout_constraintStart_toEndOf="@id/imgInicio"
+        app:layout_constraintEnd_toStartOf="@id/imgDownloads" />
+
+    <ImageView
+        android:id="@+id/imgDownloads"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:contentDescription="@string/downloads"
+        android:src="@drawable/ic_download"
+        app:tint="@color/cinza"
+        app:layout_constraintTop_toTopOf="@id/imgInicio"
+        app:layout_constraintStart_toEndOf="@id/imgMenuBuscar"
+        app:layout_constraintEnd_toStartOf="@id/imgMais" />
+
+    <ImageView
+        android:id="@+id/imgMais"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:contentDescription="@string/mais"
+        android:src="@drawable/ic_more"
+        app:tint="@color/cinza"
+        app:layout_constraintTop_toTopOf="@id/imgInicio"
+        app:layout_constraintStart_toEndOf="@id/imgDownloads"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+        android:id="@+id/txtInicio"
+        style="@style/TextoMenu"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/inicio"
+        android:textColor="@color/branco"
+        app:layout_constraintTop_toBottomOf="@id/imgInicio"
+        app:layout_constraintStart_toStartOf="@id/imgInicio"
+        app:layout_constraintEnd_toEndOf="@id/imgInicio" />
+
+    <TextView
+        android:id="@+id/txtBuscar"
+        style="@style/TextoMenu"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/buscar"
+        app:layout_constraintTop_toBottomOf="@id/imgMenuBuscar"
+        app:layout_constraintStart_toStartOf="@id/imgMenuBuscar"
+        app:layout_constraintEnd_toEndOf="@id/imgMenuBuscar" />
+
+    <TextView
+        android:id="@+id/txtDownloads"
+        style="@style/TextoMenu"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/downloads"
+        app:layout_constraintTop_toBottomOf="@id/imgDownloads"
+        app:layout_constraintStart_toStartOf="@id/imgDownloads"
+        app:layout_constraintEnd_toEndOf="@id/imgDownloads" />
+
+    <TextView
+        android:id="@+id/txtMais"
+        style="@style/TextoMenu"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/mais"
+        app:layout_constraintTop_toBottomOf="@id/imgMais"
+        app:layout_constraintStart_toStartOf="@id/imgMais"
+        app:layout_constraintEnd_toEndOf="@id/imgMais" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

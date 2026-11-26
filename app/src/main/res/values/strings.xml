@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">StreamBox</string>
+    <string name="titulo_toolbar">StreamBox</string>
+    <string name="secao">Continuar assistindo</string>
+    <string name="titulo_serie">Expedição Estelar</string>
+    <string name="episodio">T1:E3 · \"O Planeta Silencioso\"</string>
+    <string name="sinopse">A tripulação pousa em um planeta onde nenhum som se propaga e precisa encontrar outra forma de se comunicar antes que o oxigênio acabe.</string>
+    <string name="tempo_inicial">00:00</string>
+    <string name="tempo_total">45:00</string>
+    <string name="inicio">Início</string>
+    <string name="buscar">Buscar</string>
+    <string name="downloads">Downloads</string>
+    <string name="mais">Mais</string>
+    <string name="desc_cast">Transmitir para TV</string>
+    <string name="desc_buscar">Buscar títulos</string>
+    <string name="desc_poster">Imagem do episódio</string>
+    <string name="desc_voltar">Voltar 10 segundos</string>
+    <string name="desc_play">Reproduzir ou pausar</string>
+    <string name="desc_avancar">Avançar 10 segundos</string>
+</resources>
